@@ -1,0 +1,6 @@
+{
+  "name": "RetroSat IPTV",
+  "description": "90s–2000s satellite & VHS-styled mobile IPTV player supporting M3U/M3U8, MPEG-DASH (MPD), and XMLTV EPG.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

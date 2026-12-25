@@ -1,0 +1,23 @@
+{
+  "name": "RetroSat IPTV",
+  "short_name": "RetroSat",
+  "description": "90s–2000s satellite & VHS-styled IPTV player supporting M3U/M3U8, MPEG-DASH (MPD), and XMLTV EPG.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08132B",
+  "theme_color": "#08132B",
+  "icons": [
+    {
+      "src": "/assets/aistudio/New_Project_9__1__05f5f16d.png",
+      "sizes": "2000x2000",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/New_Project_9__1__05f5f16d.png",
+      "sizes": "2000x2000",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "PrevueGrid";
+  src: url("/fonts/PrevueGrid.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PrevueList";
+  src: url("/fonts/PrevueList.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Star4000";
+  src: url("/fonts/Star4000.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Star4000Small";
+  src: url("/fonts/Star4000Small.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-pixel: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-osd: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-data: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-data);
+    background-color: #08132b;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+}
+
+.font-prevue-grid,
+.font-prevue-grid .font-pixel,
+.font-prevue-grid .font-osd,
+.font-prevue-grid .font-data {
+  font-family: "PrevueGrid", "VT323", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-prevue-list,
+.font-prevue-list .font-pixel,
+.font-prevue-list .font-osd,
+.font-prevue-list .font-data {
+  font-family: "PrevueList", "VT323", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-star4,
+.font-star4 .font-pixel,
+.font-star4 .font-osd,
+.font-star4 .font-data {
+  font-family: "Star4000", "VT323", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-star4-small,
+.font-star4 .font-star4-small,
+.font-star4 .font-star4-small.font-data {
+  font-family: "Star4000Small", "Share Tech Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-osd {
+  font-family: var(--font-osd);
+}
+
+.font-data {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-press-2p {
+  font-family: "Press Start 2P", monospace;
+}
+
+.font-vt323 {
+  font-family: "VT323", monospace;
+}
+
+.font-share-tech-sans {
+  font-family: "Share Tech", sans-serif;
+}
+
+.font-share-tech {
+  font-family: "Share Tech Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-sans-preset {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-serif-preset {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.font-mono-preset {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Theme Visual Signatures */
+.skin-glass {
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.skin-terminal-glow {
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.42);
+}
+
+.skin-ui-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+/* Classic 90s Set-Top Box Beveled Hardware Panel */
+.stb-bevel {
+  box-shadow: var(
+    --stb-bevel-shadow,
+    inset 1px 1px 0 rgba(255, 255, 255, 0.22),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.55)
+  );
+}
+
+.stb-bevel-pressed {
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.65),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* CRT Horizontal Scanline Overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.38) 3px,
+    rgba(0, 0, 0, 0.38) 4px
+  );
+}
+
+/* CRT Aperture Grille / RGB Subpixel Mesh */
+.crt-grille {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.04) 1px,
+    rgba(0, 255, 0, 0.04) 2px,
+    rgba(0, 120, 255, 0.04) 3px
+  );
+  background-size: 3px 100%;
+}
+
+/* Visual Effects: Aperture Grille (Trinitron vertical RGB phosphors + fine tension wires) */
+.crt-mask-aperture {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.16) 0px,
+      rgba(255, 40, 40, 0.16) 1px,
+      rgba(40, 255, 80, 0.16) 1px,
+      rgba(40, 255, 80, 0.16) 2px,
+      rgba(40, 120, 255, 0.16) 2px,
+      rgba(40, 120, 255, 0.16) 3px,
+      rgba(0, 0, 0, 0.24) 3px,
+      rgba(0, 0, 0, 0.24) 4px
+    );
+  background-size: 4px 100%;
+}
+
+/* Visual Effects: Slot Mask (staggered brick RGB phosphor cells) */
+.crt-mask-slot {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.42) 2px,
+      rgba(0, 0, 0, 0.42) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.18) 0px,
+      rgba(255, 40, 40, 0.18) 2px,
+      rgba(40, 255, 80, 0.18) 2px,
+      rgba(40, 255, 80, 0.18) 4px,
+      rgba(40, 120, 255, 0.18) 4px,
+      rgba(40, 120, 255, 0.18) 6px
+    );
+  background-size: 100% 4px, 6px 100%;
+}
+
+/* Visual Effects: Dot Mask (delta triad circular phosphor dots) */
+.crt-mask-dot {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 60, 60, 0.28) 1px, transparent 1.6px),
+    radial-gradient(circle at 75% 25%, rgba(60, 255, 90, 0.28) 1px, transparent 1.6px),
+    radial-gradient(circle at 50% 75%, rgba(60, 130, 255, 0.28) 1px, transparent 1.6px),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 1.2px, rgba(0, 0, 0, 0.36) 2.2px);
+  background-size: 5px 5px;
+}
+
+/* CRT Tube Vignette & Phosphor Curvature Reflection */
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 58%,
+    rgba(0, 0, 0, 0.45) 86%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+/* Visual Effects: Cylindrical CRT Screen Bezel (curved rounded tube corners + horizontal glass sheen) */
+.crt-bezel-cylindrical {
+  border-radius: inherit;
+  border: 6px solid #0b0d12;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    inset 0 0 26px rgba(0, 0, 0, 0.88),
+    inset 0 18px 28px -18px rgba(255, 255, 255, 0.14),
+    inset 0 -18px 28px -18px rgba(0, 0, 0, 0.92),
+    inset 22px 0 34px -18px rgba(0, 0, 0, 0.72),
+    inset -22px 0 34px -18px rgba(0, 0, 0, 0.72);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0) 10%,
+      rgba(255, 255, 255, 0) 90%,
+      rgba(255, 255, 255, 0.05) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(0, 0, 0, 0) 64%,
+      rgba(0, 0, 0, 0.34) 88%,
+      rgba(0, 0, 0, 0.68) 100%
+    );
+}
+
+/* Visual Effects: Flat CRT / Panel Screen Bezel (crisp recessed straight edges + subtle flat sheen) */
+.crt-bezel-flat {
+  border-radius: inherit;
+  border: 6px solid #0d1016;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    inset 0 0 12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 28%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+/* VHS Bottom Head-Switching Noise Band */
+@keyframes vhs-tracking-roll {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-2px) scaleX(1.01);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.35;
+  }
+}
+
+.vhs-head-noise {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(0, 0, 0, 0.65) 4px,
+    rgba(120, 255, 220, 0.25) 9px,
+    rgba(0, 0, 0, 0.7) 14px
+  );
+  animation: vhs-tracking-roll 0.14s steps(2) infinite;
+}
+
+/* VHS Tape Chroma Ghosting */
+.vhs-chroma-text {
+  text-shadow:
+    -1.5px 0 rgba(255, 45, 85, 0.68),
+    1.5px 0 rgba(34, 211, 238, 0.68),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.osd-shadow {
+  text-shadow:
+    2px 2px 0 rgba(0, 0, 0, 0.92),
+    -1px -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+@keyframes weather-ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.weather-ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: weather-ticker-scroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhs-head-noise {
+    animation: none;
+  }
+  .weather-ticker-track {
+    animation: none;
+  }
+}
+
+/* Retro Scrollbar for Guide & Channel Lists */
+.retro-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.retro-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.retro-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 184, 46, 0.75);
+}
+
+.crt-stage-capped:fullscreen,
+.crt-stage-capped:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+}
+
+@keyframes vodSpiralPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.018);
+  }
+}
+
+@keyframes vodEmblemPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(255, 190, 90, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 220, 120, 0.65));
+  }
+}
+
+.vod-spiral-pulse {
+  transform-origin: 82% 46%;
+  animation: vodSpiralPulse 6s ease-in-out infinite;
+}
+
+.vod-emblem-pulse {
+  animation: vodEmblemPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes teletextCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translate(-10px, -6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes teletextSoftFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.96;
+  }
+  50% {
+    opacity: 0.88;
+  }
+  52% {
+    opacity: 0.99;
+  }
+}
+
+.teletext-cascade-step {
+  animation: teletextCascadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.teletext-crt-flicker {
+  animation: teletextSoftFlicker 4.2s infinite;
+}
+
+@keyframes calibrationHorizontalJitter {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  20% {
+    transform: translateX(-0.8px);
+  }
+  42% {
+    transform: translateX(1.1px);
+  }
+  65% {
+    transform: translateX(-0.4px);
+  }
+  84% {
+    transform: translateX(0.9px);
+  }
+}
+
+.calibration-h-jitter {
+  animation: calibrationHorizontalJitter 0.42s steps(3) infinite;
+}
